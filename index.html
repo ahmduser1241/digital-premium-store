@@ -5,46 +5,85 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Premium Store</title>
     <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f4f4f4; }
-        header { background: #333; color: #fff; padding: 1rem 0; text-align: center; }
-        .container { width: 80%; margin: auto; overflow: hidden; padding: 20px; }
-        .product { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        .product h3 { margin-top: 0; color: #333; }
-        .price { font-size: 1.2rem; color: #e74c3c; font-weight: bold; }
-        .btn { display: inline-block; background: #27ae60; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px; border: none; cursor: pointer; }
-        .section { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 5px; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f4f7f6; color: #333; }
+        
+        /* Bagian Header & Banner */
+        header { background: #1a1a1a; color: #fff; padding: 20px 0; text-align: center; }
+        .logo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; border: 2px solid #27ae60; }
+        .banner-container { width: 100%; max-height: 300px; overflow: hidden; }
+        .banner-container img { width: 100%; height: auto; object-fit: cover; display: block; }
+        
+        .container { width: 90%; max-width: 800px; margin: auto; overflow: hidden; padding: 20px 0; }
+        
+        /* Tata Letak Produk (Flexbox) */
+        .product { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; align-items: flex-start; gap: 20px; transition: transform 0.2s; }
+        .product:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+        .product-img { width: 120px; height: 120px; object-fit: contain; border-radius: 8px; flex-shrink: 0; background: #f9f9f9; padding: 10px; }
+        .product-info { flex: 1; }
+        .product-info h3 { margin-top: 0; color: #2c3e50; }
+        
+        .price { font-size: 1.3rem; color: #e74c3c; font-weight: bold; margin: 10px 0; }
+        .btn { display: inline-block; background: #27ae60; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; }
+        .btn:hover { background: #219653; }
+        
+        .section { background: #fff; padding: 25px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        
+        /* Responsif untuk HP */
+        @media (max-width: 600px) {
+            .product { flex-direction: column; align-items: center; text-align: center; }
+            .product-img { width: 150px; height: 150px; }
+        }
     </style>
 </head>
 <body>
 
+    <!-- Banner Toko -->
+    <div class="banner-container">
+        <!-- Banner Anda sudah disematkan di sini -->
+        <img src="https://www.pasteboard.co/gpy_e9iT37tr.png" alt="Banner Digital Premium Store">
+    </div>
+
     <header>
+        <!-- Ganti URL di bawah dengan link logo toko Anda -->
+        <img src="https://i.ibb.co.com/kgVKy1rL/8c5313af-a728-4e1e-bf94-5297a82d84d5.jpg" alt="Logo Toko" class="logo">
         <h1>Digital Premium Store</h1>
         <p>Pusat Layanan Akun Premium Terpercaya</p>
     </header>
 
     <div class="container">
-        
         <h2>Produk Kami</h2>
         
+        <!-- Produk 1 -->
         <div class="product">
-            <h3>Google AI Pro (Langganan 1 Tahun)</h3>
-            <p>Akses penuh ke fitur kecerdasan buatan Google paling canggih selama 12 bulan penuh. Cocok untuk riset dan produktivitas.</p>
-            <p class="price">Rp 90.000</p>
-            <button class="btn" onclick="alert('Pop-up pembayaran Midtrans akan muncul di sini tanpa pindah halaman.')">Beli Sekarang</button>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1200px-Google_%22G%22_logo.svg.png" alt="Google AI Pro" class="product-img">
+            <div class="product-info">
+                <h3>Google AI Pro (Langganan 1 Tahun)</h3>
+                <p>Akses penuh ke fitur kecerdasan buatan Google paling canggih selama 12 bulan penuh. Cocok untuk riset dan produktivitas.</p>
+                <p class="price">Rp 90.000</p>
+                <button class="btn" onclick="alert('Pop-up pembayaran Midtrans akan muncul di sini tanpa pindah halaman.')">Beli Sekarang</button>
+            </div>
         </div>
 
+        <!-- Produk 2 -->
         <div class="product">
-            <h3>YouTube Premium (Langganan 3 Bulan)</h3>
-            <p>Nikmati tontonan bebas iklan, putar di latar belakang, dan akses YouTube Music Premium selama 3 bulan.</p>
-            <p class="price">Rp 75.000</p>
-            <button class="btn" onclick="alert('Pop-up pembayaran Midtrans akan muncul di sini tanpa pindah halaman.')">Beli Sekarang</button>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/YouTube_Logo_2017.svg/1024px-YouTube_Logo_2017.svg.png" alt="YouTube Premium" class="product-img">
+            <div class="product-info">
+                <h3>YouTube Premium (Langganan 3 Bulan)</h3>
+                <p>Nikmati tontonan bebas iklan, putar di latar belakang, dan akses YouTube Music Premium selama 3 bulan.</p>
+                <p class="price">Rp 75.000</p>
+                <button class="btn" onclick="alert('Pop-up pembayaran Midtrans akan muncul di sini tanpa pindah halaman.')">Beli Sekarang</button>
+            </div>
         </div>
 
+        <!-- Produk 3 -->
         <div class="product">
-            <h3>VPN Express (Langganan 1 Bulan)</h3>
-            <p>Koneksi internet aman, cepat, dan privat dengan akses ke server global premium selama 30 hari.</p>
-            <p class="price">Rp 20.000</p>
-            <button class="btn" onclick="alert('Pop-up pembayaran Midtrans akan muncul di sini tanpa pindah halaman.')">Beli Sekarang</button>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/ExpressVPN_logo.svg/1200px-ExpressVPN_logo.svg.png" alt="VPN Express" class="product-img">
+            <div class="product-info">
+                <h3>VPN Express (Langganan 1 Bulan)</h3>
+                <p>Koneksi internet aman, cepat, dan privat dengan akses ke server global premium selama 30 hari.</p>
+                <p class="price">Rp 20.000</p>
+                <button class="btn" onclick="alert('Pop-up pembayaran Midtrans akan muncul di sini tanpa pindah halaman.')">Beli Sekarang</button>
+            </div>
         </div>
 
         <div class="section">
